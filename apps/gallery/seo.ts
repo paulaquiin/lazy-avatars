@@ -176,6 +176,7 @@ function metadata(title: string, description: string, path = '') {
           };
   return `<meta name="description" content="${escapeHtml(description)}">
 <link rel="canonical" href="${url}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 ${markdown ? `<link rel="alternate" type="text/markdown" href="${markdown}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lazy-avatars">
@@ -335,6 +336,10 @@ export function discoveryPages(): Plugin {
     generateBundle() {
       const emit = (fileName: string, source: string | Uint8Array) =>
         this.emitFile({ type: 'asset', fileName, source });
+      emit(
+        'favicon.svg',
+        readFileSync(new URL('../../assets/brand/siesta-mark.svg', import.meta.url)),
+      );
       for (const [path, source, title, description] of [
         [
           'docs/',

@@ -15,6 +15,11 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
           const pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+          if (pathname === '/favicon.svg') {
+            response.setHeader('Content-Type', 'image/svg+xml');
+            response.end(readFileSync(resolve(assetsRoot, 'brand/siesta-mark.svg')));
+            return;
+          }
           const match = /^\/assets\/(brand|previews)\/([a-z0-9-]+\.(?:svg|png))$/.exec(pathname);
           if (!match) return next();
 
